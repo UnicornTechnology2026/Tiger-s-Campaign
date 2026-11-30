@@ -145,7 +145,7 @@ export default function DashboardPage() {
                         {rewardLabel(w.reward)}
                       </td>
                       <td className="px-5 py-3 text-slate-500">
-                        {new Date(w.spun_at).toLocaleString("en-IN")}
+                        {new Date(w.spin_at).toLocaleString("en-IN")}
                       </td>
                     </tr>
                   ))}

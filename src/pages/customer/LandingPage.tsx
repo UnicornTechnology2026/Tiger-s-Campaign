@@ -7,7 +7,7 @@ export default function LandingPage() {
   const { status, loading } = useCampaign();
 
   const label =
-    status.status === "spun"
+    status.status === "spin"
       ? "View my reward"
       : status.status === "unregistered"
         ? "Start Now"

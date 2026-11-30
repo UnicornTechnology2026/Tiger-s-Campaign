@@ -20,7 +20,7 @@ export function recordsToCsv(rows: RecordRow[]): string {
     // 'Reward (ML)',
     "Reward",
     "Claim ID",
-    "Spun At",
+    "Spin At",
     "Redemption Status",
     "Redeemed At",
   ];
@@ -32,8 +32,7 @@ export function recordsToCsv(rows: RecordRow[]): string {
       r.otp_verified ? "Yes" : "No",
       rewardLabel(r.reward),
       r.claim_id ?? "",
-      fmt(r.spun_at),
-      r.redemption_status ?? "",
+      fmt(r.spin_at),
       fmt(r.redeemed_at),
     ]
       .map(cell)

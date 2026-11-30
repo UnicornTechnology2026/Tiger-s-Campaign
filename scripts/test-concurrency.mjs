@@ -53,7 +53,7 @@ async function signedIn() {
   const ok = results.filter((r) => !r.error).map((r) => r.data);
   const claims = new Set(ok.map((r) => r.claim_id));
   const rewards = new Set(ok.map((r) => r.reward));
-  const firsts = ok.filter((r) => r.already_spun === false).length;
+  const firsts = ok.filter((r) => r.already_spin === false).length;
   check(
     "25 parallel spins return one claim id",
     claims.size === 1,
@@ -75,7 +75,7 @@ async function signedIn() {
     p_mobile: mobileA,
   });
   check(
-    "re-registering a spun mobile is rejected",
+    "re-registering a spin mobile is rejected",
     error?.message === "ALREADY_PARTICIPATED",
     error?.message,
   );

@@ -1,21 +1,21 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import { isConfigured } from './lib/config';
-import { ConfigError } from './components/common/ConfigError';
-import { CampaignProvider } from './context/CampaignContext';
-import { AdminAuthProvider } from './context/AdminAuthContext';
-import { StageGuard } from './components/customer/StageGuard';
-import { ProtectedRoute } from './components/admin/ProtectedRoute';
-import { AdminLayout } from './components/admin/AdminLayout';
+import { Navigate, Route, Routes } from "react-router-dom";
+import { isConfigured } from "./lib/config";
+import { ConfigError } from "./components/common/ConfigError";
+import { CampaignProvider } from "./context/CampaignContext";
+import { AdminAuthProvider } from "./context/AdminAuthContext";
+import { StageGuard } from "./components/customer/StageGuard";
+import { ProtectedRoute } from "./components/admin/ProtectedRoute";
+import { AdminLayout } from "./components/admin/AdminLayout";
 
-import LandingPage from './pages/customer/LandingPage';
-import RegisterPage from './pages/customer/RegisterPage';
-import VerifyOtpPage from './pages/customer/VerifyOtpPage';
-import SpinPage from './pages/customer/SpinPage';
-import ResultPage from './pages/customer/ResultPage';
+import LandingPage from "./pages/customer/LandingPage";
+import RegisterPage from "./pages/customer/RegisterPage";
+import VerifyOtpPage from "./pages/customer/VerifyOtpPage";
+import SpinPage from "./pages/customer/SpinPage";
+import ResultPage from "./pages/customer/ResultPage";
 
-import AdminLoginPage from './pages/admin/AdminLoginPage';
-import DashboardPage from './pages/admin/DashboardPage';
-import RecordsPage from './pages/admin/RecordsPage';
+import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import DashboardPage from "./pages/admin/DashboardPage";
+import RecordsPage from "./pages/admin/RecordsPage";
 
 export default function App() {
   if (!isConfigured) return <ConfigError />;
@@ -51,7 +51,7 @@ export default function App() {
               <Route
                 path="register"
                 element={
-                  <StageGuard allow={['unregistered', 'registered']}>
+                  <StageGuard allow={["unregistered", "registered"]}>
                     <RegisterPage />
                   </StageGuard>
                 }
@@ -59,7 +59,7 @@ export default function App() {
               <Route
                 path="verify"
                 element={
-                  <StageGuard allow={['registered']}>
+                  <StageGuard allow={["registered"]}>
                     <VerifyOtpPage />
                   </StageGuard>
                 }
@@ -67,7 +67,7 @@ export default function App() {
               <Route
                 path="spin"
                 element={
-                  <StageGuard allow={['verified']}>
+                  <StageGuard allow={["verified"]}>
                     <SpinPage />
                   </StageGuard>
                 }
@@ -75,7 +75,7 @@ export default function App() {
               <Route
                 path="result"
                 element={
-                  <StageGuard allow={['spun']}>
+                  <StageGuard allow={["spin"]}>
                     <ResultPage />
                   </StageGuard>
                 }

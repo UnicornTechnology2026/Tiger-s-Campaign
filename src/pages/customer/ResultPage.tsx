@@ -16,7 +16,7 @@ export default function ResultPage() {
   }, []);
 
   const noPrize = status.reward === "better_luck";
-  const spunAt = status.spun_at ? formatDateTime(status.spun_at) : "";
+  const spinAt = status.spin_at ? formatDateTime(status.spin_at) : "";
 
   return (
     <CampaignShell>
@@ -45,10 +45,10 @@ export default function ResultPage() {
             <dd className="font-semibold">{status.full_name}</dd>
           </div>
 
-          {spunAt && (
+          {spinAt && (
             <div className="flex justify-between gap-4">
               <dt className="text-white/60">Won on</dt>
-              <dd className="font-medium">{spunAt}</dd>
+              <dd className="font-medium">{spinAt}</dd>
             </div>
           )}
         </dl>

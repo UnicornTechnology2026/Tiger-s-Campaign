@@ -17,7 +17,7 @@ const INITIAL: MyStatus = {
   mobile: null,
   reward: null,
   claim_id: null,
-  spun_at: null,
+  spin_at: null,
 };
 
 interface CampaignContextValue {
@@ -36,7 +36,7 @@ export function routeForStage(stage: CustomerStage): string {
       return "/verify";
     case "verified":
       return "/spin";
-    case "spun":
+    case "spin":
       return "/result";
     default:
       return "/register";
@@ -67,11 +67,11 @@ export function CampaignProvider({ children }: { children: ReactNode }) {
   const applySpin = useCallback((r: SpinResult) => {
     setStatus((prev) => ({
       ...prev,
-      status: "spun",
+      status: "spin",
       full_name: prev.full_name ?? r.customer_name,
       reward: r.reward,
       claim_id: r.claim_id,
-      spun_at: r.spun_at,
+      spin_at: r.spin_at,
     }));
   }, []);
 

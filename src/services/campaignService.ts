@@ -19,7 +19,7 @@ const EMPTY: MyStatus = {
   mobile: null,
   reward: null,
   claim_id: null,
-  spun_at: null,
+  spin_at: null,
 };
 
 export async function getMyStatus(): Promise<MyStatus> {
