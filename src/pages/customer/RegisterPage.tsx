@@ -57,7 +57,7 @@ export default function RegisterPage() {
     <CampaignShell>
       <form onSubmit={onSubmit} noValidate className="space-y-5 glass-card  ">
         <div className="text-center">
-          <h1 className="font-display text-2xl font-extrabold">
+          <h1 className="font-bebas text-4xl font-normal tracking-wider">
             Get ready to spin!
           </h1>
         </div>
@@ -130,7 +130,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPolicy(true)}
-                className="font-semibold text-amber-300 underline underline-offset-2"
+                className="font-semibold text-amber-300 "
               >
                 Privacy Policy
               </button>

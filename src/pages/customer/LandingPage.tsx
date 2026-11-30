@@ -24,9 +24,6 @@ export default function LandingPage() {
     <CampaignShell fill>
       {/* Text sits in the middle of the free space under the logo */}
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className="mx-auto mb-3 inline-flex animate-pop items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-amber-300 backdrop-blur">
-          Scan · Spin · Win
-        </div>
         <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
           Spin the wheel &amp; win{" "}
           <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-brand-400 bg-clip-text text-transparent">
