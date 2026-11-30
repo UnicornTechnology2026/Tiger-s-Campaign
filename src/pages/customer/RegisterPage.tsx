@@ -10,6 +10,7 @@ import {
   validateName,
 } from "../../lib/validation";
 import { toMessage } from "../../lib/errors";
+import { PrivacyPolicyModal } from "../../components/customer/PrivacyPolicyModal";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -22,14 +23,21 @@ export default function RegisterPage() {
   const [serverError, setServerError] = useState<string | null>(null);
   const inFlight = useRef(false); // blocks double taps / duplicate submissions
 
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
+  const [confirmedAge, setConfirmedAge] = useState(false);
+  const [showPolicy, setShowPolicy] = useState(false);
+
   const nameError = validateName(name);
   const mobileError = validateMobile(mobile);
+  const consentGiven = acceptedPrivacy && confirmedAge;
+
+  const LEGAL_AGE = 25;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched({ name: true, mobile: true });
     setServerError(null);
-    if (nameError || mobileError || inFlight.current) return;
+    if (nameError || mobileError || !consentGiven || inFlight.current) return;
 
     inFlight.current = true;
     setSubmitting(true);
@@ -108,6 +116,40 @@ export default function RegisterPage() {
           )}
         </div>
 
+        <div className="space-y-3 text-sm">
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-amber-400"
+              checked={acceptedPrivacy}
+              disabled={submitting}
+              onChange={(e) => setAcceptedPrivacy(e.target.checked)}
+            />
+            <span>
+              I have read and agree to the{" "}
+              <button
+                type="button"
+                onClick={() => setShowPolicy(true)}
+                className="font-semibold text-amber-300 underline underline-offset-2"
+              >
+                Privacy Policy
+              </button>
+              .
+            </span>
+          </label>
+
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-amber-400"
+              checked={confirmedAge}
+              disabled={submitting}
+              onChange={(e) => setConfirmedAge(e.target.checked)}
+            />
+            <span>I confirm that I am {LEGAL_AGE} years of age or older.</span>
+          </label>
+        </div>
+
         {serverError && (
           <div
             role="alert"
@@ -117,7 +159,11 @@ export default function RegisterPage() {
           </div>
         )}
 
-        <button type="submit" className="btn-primary" disabled={submitting}>
+        <button
+          type="submit"
+          className="btn-primary"
+          disabled={submitting || !consentGiven}
+        >
           {submitting ? (
             <>
               <Spinner /> Sending OTP…
@@ -127,6 +173,10 @@ export default function RegisterPage() {
           )}
         </button>
       </form>
+      <PrivacyPolicyModal
+        open={showPolicy}
+        onClose={() => setShowPolicy(false)}
+      />
     </CampaignShell>
   );
 }
