@@ -1,13 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  CheckCircle2,
-  Clock,
-  RefreshCw,
-  ShieldCheck,
-  Trophy,
-  Users,
-} from "lucide-react";
+import { Clock, RefreshCw, ShieldCheck, Trophy, Users } from "lucide-react";
 import { StatCard } from "../../components/admin/StatCard";
 import { RewardCharts } from "../../components/admin/RewardCharts";
 import { Spinner } from "../../components/common/Spinner";
@@ -72,7 +65,7 @@ export default function DashboardPage() {
 
       {stats && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard
               label="Total registrations"
               value={stats.total_registrations}
@@ -91,13 +84,6 @@ export default function DashboardPage() {
               value={stats.total_spins}
               icon={Trophy}
               accent="bg-amber-100 text-amber-600"
-            />
-            <StatCard
-              label="Redeemed"
-              value={stats.redeemed}
-              hint={`${stats.pending} pending`}
-              icon={CheckCircle2}
-              accent="bg-emerald-100 text-emerald-600"
             />
           </div>
 

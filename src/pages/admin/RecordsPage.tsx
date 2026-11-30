@@ -8,7 +8,6 @@ import {
   fetchAllRecords,
   fetchRecords,
 } from "../../services/adminService";
-import { downloadCsv, recordsToCsv } from "../../lib/csv";
 import { toMessage } from "../../lib/errors";
 import { rewardLabel, REWARD_KEYS } from "../../lib/wheel";
 import type { RecordFilters, RecordRow } from "../../types";
@@ -262,6 +261,7 @@ export default function RecordsPage() {
                     aria-label="Select all rows on this page"
                   />
                 </th>
+                <th className="w-16 px-4 py-3">Sr.No</th>
                 <th className="px-4 py-3">Customer</th>
                 <th className="px-4 py-3">Mobile</th>
                 <th className="px-4 py-3">Registered</th>
@@ -273,14 +273,14 @@ export default function RecordsPage() {
               {!loading && rows.length === 0 && (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={7}
                     className="px-4 py-14 text-center text-slate-400"
                   >
                     No records found
                   </td>
                 </tr>
               )}
-              {rows.map((r) => {
+              {rows.map((r, index) => {
                 const isSelected = selected.has(r.customer_id);
                 return (
                   <tr
@@ -297,6 +297,9 @@ export default function RecordsPage() {
                         onChange={() => toggleOne(r.customer_id)}
                         aria-label={`Select ${r.full_name}`}
                       />
+                    </td>
+                    <td className="px-4 py-3 tabular-nums text-slate-500">
+                      {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="px-4 py-3 font-medium">{r.full_name}</td>
                     <td className="px-4 py-3 tabular-nums">{r.mobile}</td>
