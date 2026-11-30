@@ -3,11 +3,12 @@ import { CampaignShell } from "../../components/customer/CampaignShell";
 import { useCampaign } from "../../context/CampaignContext";
 import { celebrate } from "../../lib/confetti";
 import { rewardLabel } from "../../lib/wheel";
-import { formatDateTime } from "../../lib/formatDate";
+import { getDateParts } from "../../lib/formatDate";
 
 export default function ResultPage() {
   const { status } = useCampaign();
   const fired = useRef(false);
+  const when = getDateParts(status.spin_at);
 
   useEffect(() => {
     if (fired.current) return;
@@ -16,7 +17,6 @@ export default function ResultPage() {
   }, []);
 
   const noPrize = status.reward === "better_luck";
-  const spinAt = status.spin_at ? formatDateTime(status.spin_at) : "";
 
   return (
     <CampaignShell>
@@ -41,17 +41,44 @@ export default function ResultPage() {
 
         <dl className="mt-6 space-y-3 text-left text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-white/60">Winner</dt>
-            <dd className="font-semibold">{status.full_name}</dd>
+            <dt className="text-white/60 text-lg">Winner</dt>
+            <dd className="font-semibold text-lg">{status.full_name}</dd>
           </div>
-
-          {spinAt && (
-            <div className="flex justify-between gap-4">
-              <dt className="text-white/60">Won on</dt>
-              <dd className="font-medium">{spinAt}</dd>
-            </div>
-          )}
         </dl>
+
+        {when && (
+          <div className="mt-5">
+            {/* WON ON divider */}
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/80" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+                Won on
+              </span>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/80" />
+            </div>
+
+            <p className="mt-3 font-display text-3xl font-semibold leading-tight text-white">
+              {when.dateText}
+            </p>
+
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2 font-display text-lg font-semibold text-ink-900">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              {when.time}
+            </span>
+          </div>
+        )}
       </div>
 
       <p className="mt-4 text-center text-xs text-white/60">
