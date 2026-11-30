@@ -3,8 +3,9 @@ import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { useAdminAuth } from "../../context/AdminAuthContext";
 import { Spinner } from "../../components/common/Spinner";
-import { toMessage } from "../../lib/errors";
+import { toMessage, errorCode } from "../../lib/errors";
 import logoText from "../../assest/logo-text.webp";
+import { useLoginThrottle } from "../../hooks/useLoginThrottle";
 
 export default function AdminLoginPage() {
   const { session, isAdmin, loading, signIn } = useAdminAuth();
@@ -18,18 +19,24 @@ export default function AdminLoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   const [showPassword, setShowPassword] = useState(false);
+  const throttle = useLoginThrottle();
 
   if (!loading && session && isAdmin) return <Navigate to={from} replace />;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || throttle.locked) return;
     setError(null);
     setSubmitting(true);
     try {
       await signIn(email.trim(), password);
+      throttle.recordSuccess();
       navigate(from, { replace: true });
     } catch (err) {
+      const raw = errorCode(err);
+      const offline = /failed to fetch|network|load failed/i.test(raw);
+      const limited = /rate limit|too many requests|429/i.test(raw);
+      if (!offline) throttle.recordFailure(limited); // network errors don't count
       setError(toMessage(err));
     } finally {
       setSubmitting(false);
@@ -100,10 +107,21 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
-            {error && (
+            {throttle.locked && (
               <p
                 role="alert"
-                className="rounded-lg px-3 py-2 text-sm font-medium"
+                className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800"
+              >
+                Too many failed attempts. Try again in{" "}
+                {Math.floor(throttle.secondsLeft / 60)}:
+                {String(throttle.secondsLeft % 60).padStart(2, "0")}.
+              </p>
+            )}
+
+            {!throttle.locked && error && (
+              <p
+                role="alert"
+                className="rounded-lg  px-3 py-2 text-sm font-medium"
               >
                 {error}
               </p>
@@ -112,7 +130,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               className="admin-btn w-full !py-2.5"
-              disabled={submitting || !email || !password}
+              disabled={submitting || throttle.locked || !email || !password}
             >
               {submitting ? (
                 <>
