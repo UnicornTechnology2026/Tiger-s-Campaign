@@ -21,8 +21,9 @@ export default function LandingPage() {
     );
 
   return (
-    <CampaignShell>
-      <div className="text-center">
+    <CampaignShell fill>
+      {/* Text sits in the middle of the free space under the logo */}
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
         <div className="mx-auto mb-3 inline-flex animate-pop items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-amber-300 backdrop-blur">
           Scan · Spin · Win
         </div>
@@ -38,17 +39,20 @@ export default function LandingPage() {
         </p>
       </div>
 
-      <button
-        type="button"
-        className="btn-primary mt-6"
-        onClick={go}
-        disabled={loading}
-      >
-        {loading ? "Loading…" : `${label} →`}
-      </button>
-      <p className="mt-3 text-center text-xs text-white/50">
-        Free to play · Valid at the outlet only
-      </p>
+      {/* Button block is pinned to the bottom of the screen */}
+      <div className="pb-6 pt-4">
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={go}
+          disabled={loading}
+        >
+          {loading ? "Loading…" : `${label} →`}
+        </button>
+        <p className="mt-3 text-center text-xs text-white/50">
+          Free to play · Valid at the outlet only
+        </p>
+      </div>
     </CampaignShell>
   );
 }
