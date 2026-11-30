@@ -1,6 +1,7 @@
 import type { RewardKey } from "../lib/wheel";
 
 export type CustomerStage = "unregistered" | "registered" | "verified" | "spin";
+export type RedemptionStatus = "pending" | "redeemed";
 
 export interface MyStatus {
   status: CustomerStage;
@@ -35,6 +36,7 @@ export interface RecentWinner {
   reward: RewardKey;
   claim_id: string;
   spin_at: string;
+  redemption_status: RedemptionStatus;
 }
 
 export interface DashboardStats {
@@ -57,6 +59,7 @@ export interface RecordRow {
   reward: RewardKey | null;
   claim_id: string | null;
   spin_at: string | null;
+  redemption_status: RedemptionStatus | null;
   redeemed_at: string | null;
   total_count: number;
 }
@@ -66,4 +69,5 @@ export interface RecordFilters {
   dateFrom: string; // yyyy-mm-dd
   dateTo: string; // yyyy-mm-dd
   reward: "" | RewardKey;
+  redemption: "" | RedemptionStatus;
 }
