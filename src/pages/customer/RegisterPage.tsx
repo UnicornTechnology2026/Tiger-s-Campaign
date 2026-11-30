@@ -57,8 +57,10 @@ export default function RegisterPage() {
     <CampaignShell>
       <form onSubmit={onSubmit} noValidate className="space-y-5 glass-card  ">
         <div className="text-center">
-          <h1 className="font-bebas text-4xl font-normal tracking-wider">
-            Get ready to spin!
+          <h1 className="font-display text-3xl font-normal leading-none tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.35)]">
+            <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-brand-400 bg-clip-text text-transparent">
+              Get ready to spin!
+            </span>
           </h1>
         </div>
 
