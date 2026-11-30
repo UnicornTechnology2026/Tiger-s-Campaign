@@ -12,6 +12,7 @@ import { downloadCsv, recordsToCsv } from "../../lib/csv";
 import { toMessage } from "../../lib/errors";
 import { rewardLabel, REWARD_KEYS } from "../../lib/wheel";
 import type { RecordFilters, RecordRow } from "../../types";
+import { downloadRecordsXlsx } from "../../lib/excel";
 
 const EMPTY_FILTERS: RecordFilters = {
   search: "",
@@ -84,7 +85,7 @@ export default function RecordsPage() {
     try {
       const all = await fetchAllRecords(effective);
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadCsv(`campaign-records-${stamp}.csv`, recordsToCsv(all));
+      await downloadRecordsXlsx(`campaign-records-${stamp}.xlsx`, all);
     } catch (e) {
       setError(toMessage(e));
     } finally {

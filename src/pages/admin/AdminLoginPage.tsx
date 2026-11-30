@@ -103,7 +103,7 @@ export default function AdminLoginPage() {
             {error && (
               <p
                 role="alert"
-                className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
+                className="rounded-lg px-3 py-2 text-sm font-medium"
               >
                 {error}
               </p>
