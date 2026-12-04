@@ -17,6 +17,7 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "api"],
+    "include": ["src"],
+  "exclude": ["api"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
