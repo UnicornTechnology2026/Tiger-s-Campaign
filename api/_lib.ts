@@ -2,8 +2,6 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const ANON_KEY =
-  process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
 
 export const OTP_LENGTH = 6; // keep in sync with src/lib/config.ts
 export const OTP_TTL_MS = 5 * 60 * 1000; // code is valid for 5 minutes
@@ -62,15 +60,22 @@ export async function getCustomer(req: any): Promise<Customer | null> {
 
   const header: string = req.headers?.authorization || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!token) return null;
+  if (!token) {
+    console.error("getCustomer: no bearer token");
+    return null;
+  }
 
   const userRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-    headers: {
-      apikey: ANON_KEY || SERVICE_KEY,
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${token}` },
   });
-  if (!userRes.ok) return null;
+  if (!userRes.ok) {
+    console.error(
+      "getCustomer: auth/v1/user failed",
+      userRes.status,
+      await userRes.text(),
+    );
+    return null;
+  }
   const user = await userRes.json();
   if (!user?.id) return null;
 
@@ -79,6 +84,7 @@ export async function getCustomer(req: any): Promise<Customer | null> {
   );
   if (!res.ok) throw new Error(await res.text());
   const rows = await res.json();
+  if (!rows[0]) console.error("getCustomer: no customer row for user", user.id);
   return rows[0] ?? null;
 }
 
