@@ -42,10 +42,41 @@ export async function registerCustomer(
   if (error) throw error;
 }
 
+/**
+ * OTP calls go to the serverless functions in /api. The customer's session
+ * token is sent so the server knows who is asking; the mobile number is never
+ * sent from the browser. Errors are thrown as the server's error code so
+ * lib/errors.ts can translate them.
+ */
+async function callOtpApi<T>(path: string, body: object = {}): Promise<T> {
+  const { data } = await sb.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error("NOT_AUTHENTICATED");
+
+  const res = await fetch(path, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      json.error ||
+        (res.status === 404 ? "OTP_SERVICE_UNAVAILABLE" : "OTP_FAILED"),
+    );
+  }
+  return json as T;
+}
+
+export async function sendOtp(): Promise<void> {
+  await callOtpApi("/api/send-otp");
+}
+
 export async function verifyOtp(otp: string): Promise<OtpResult> {
-  const { data, error } = await sb.rpc("verify_otp", { p_otp: otp });
-  if (error) throw error;
-  return data as OtpResult;
+  return callOtpApi<OtpResult>("/api/verify-otp", { code: otp });
 }
 
 export async function spinWheel(): Promise<SpinResult> {

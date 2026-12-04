@@ -21,6 +21,16 @@ const MESSAGES: Record<string, string> = {
   INVALID_OTP: "Incorrect OTP. Please check the code and try again.",
   OTP_INVALID: "Incorrect OTP. Please check the code and try again.",
   OTP_EXPIRED: "This OTP has expired. Please request a new one.",
+  OTP_RESEND_WAIT: "Please wait a few seconds before requesting another OTP.",
+  OTP_LIMIT_REACHED:
+    "Too many OTP requests for this number. Please try again after an hour.",
+  OTP_ATTEMPTS_EXCEEDED:
+    "Too many incorrect attempts. Please tap Resend OTP to get a new code.",
+  OTP_BUSY: "Please try again.",
+  OTP_SEND_FAILED: "We could not send the OTP. Please try again.",
+  OTP_VERIFY_FAILED: "Verification failed. Please try again.",
+  OTP_SERVICE_UNAVAILABLE:
+    "OTP service is not available right now. Please try again shortly.",
 };
 
 export function errorCode(err: unknown): string {

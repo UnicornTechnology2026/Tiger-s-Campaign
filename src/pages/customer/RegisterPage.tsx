@@ -3,13 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { CampaignShell } from "../../components/customer/CampaignShell";
 import { Spinner } from "../../components/common/Spinner";
 import { useCampaign } from "../../context/CampaignContext";
-import { registerCustomer } from "../../services/campaignService";
+import { registerCustomer, sendOtp } from "../../services/campaignService";
 import {
   normalizeMobileInput,
   validateMobile,
   validateName,
 } from "../../lib/validation";
-import { toMessage } from "../../lib/errors";
+import { errorCode, toMessage } from "../../lib/errors";
 import { PrivacyPolicyModal } from "../../components/customer/PrivacyPolicyModal";
 
 export default function RegisterPage() {
@@ -43,6 +43,12 @@ export default function RegisterPage() {
     setSubmitting(true);
     try {
       await registerCustomer(name.trim().replace(/\s+/g, " "), mobile);
+      try {
+        await sendOtp();
+      } catch (err) {
+        // A code was just sent to this number; go on and let them enter it.
+        if (errorCode(err) !== "OTP_RESEND_WAIT") throw err;
+      }
       await refresh();
       navigate("/verify");
     } catch (err) {

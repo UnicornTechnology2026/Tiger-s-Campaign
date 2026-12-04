@@ -7,3 +7,6 @@ dist
 .vercel
 qr-output
 .DS_Store
+
+.vercel
+.env*
