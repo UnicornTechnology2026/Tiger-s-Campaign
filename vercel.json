@@ -1,4 +1,5 @@
 {
+  "regions": ["hnd1"],
   "rewrites": [
     {
       "source": "/((?!api/|@vite|@react-refresh|@id|@fs|src/|node_modules/|assets/).*)",
