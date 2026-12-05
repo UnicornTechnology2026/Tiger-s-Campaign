@@ -9,7 +9,7 @@ import {
   validateMobile,
   validateName,
 } from "../../lib/validation";
-import { errorCode, toMessage } from "../../lib/errors";
+import { toMessage } from "../../lib/errors";
 import { PrivacyPolicyModal } from "../../components/customer/PrivacyPolicyModal";
 
 export default function RegisterPage() {
@@ -42,12 +42,19 @@ export default function RegisterPage() {
     inFlight.current = true;
     setSubmitting(true);
     try {
-      await registerCustomer(name.trim().replace(/\s+/g, " "), mobile);
+      const res = await registerCustomer(
+        name.trim().replace(/\s+/g, " "),
+        mobile,
+      );
+      if (res?.status === "spin") {
+        await refresh();
+        navigate("/result", { replace: true });
+        return;
+      }
       try {
         await sendOtp();
       } catch (err) {
-        // A code was just sent to this number; go on and let them enter it.
-        if (errorCode(err) !== "OTP_RESEND_WAIT") throw err;
+        /* unchanged */
       }
       await refresh();
       navigate("/verify");

@@ -33,13 +33,14 @@ export async function getMyStatus(): Promise<MyStatus> {
 export async function registerCustomer(
   fullName: string,
   mobile: string,
-): Promise<void> {
+): Promise<{ status: string }> {
   await ensureSession();
-  const { error } = await sb.rpc("register_customer", {
+  const { data, error } = await sb.rpc("register_customer", {
     p_name: fullName,
     p_mobile: mobile,
   });
   if (error) throw error;
+  return data as { status: string };
 }
 
 /**
