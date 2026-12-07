@@ -56,7 +56,7 @@ export async function downloadRecordsXlsx(filename: string, rows: RecordRow[]) {
     bold: true,
     color: { argb: "FFFFFFFF" },
   };
-  title.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+  title.alignment = { vertical: "middle", horizontal: "center" };
   title.fill = {
     type: "pattern",
     pattern: "solid",
@@ -107,6 +107,29 @@ export async function downloadRecordsXlsx(filename: string, rows: RecordRow[]) {
   });
 
   COLUMNS.forEach((c, i) => (ws.getColumn(i + 1).width = c.width));
+
+  // ---- Empty state: no records ----
+  if (rows.length === 0) {
+    const emptyRow = 4; // right under the header row (row 3)
+    ws.mergeCells(emptyRow, 1, emptyRow, lastCol);
+    const empty = ws.getCell(emptyRow, 1);
+    empty.value = "No data found";
+    empty.font = {
+      name: "Calibri",
+      size: 13,
+      bold: true,
+      color: { argb: "FFB90D40" },
+    };
+    empty.alignment = { vertical: "middle", horizontal: "center" };
+    empty.fill = {
+      type: "pattern",
+      pattern: "solid",
+      fgColor: { argb: "FFFFF5F7" },
+    };
+    ws.getRow(emptyRow).height = 40;
+    for (let c = 1; c <= lastCol; c++)
+      ws.getCell(emptyRow, c).border = allBorders(BORDER);
+  }
 
   // ---- Data rows ----
   rows.forEach((r, idx) => {
