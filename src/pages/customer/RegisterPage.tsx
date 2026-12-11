@@ -67,10 +67,14 @@ export default function RegisterPage() {
   };
 
   return (
-    <CampaignShell>
-      <form onSubmit={onSubmit} noValidate className="space-y-5 glass-card  ">
+    <CampaignShell compact>
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="glass-card space-y-[clamp(0.5rem,1.8svh,1.25rem)] !p-[clamp(0.75rem,2svh,1rem)]"
+      >
         <div className="text-center">
-          <h1 className="font-display text-3xl font-normal leading-none tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.35)]">
+          <h1 className="font-display text-[clamp(1.5rem,6.2svh,1.875rem)] font-normal leading-none tracking-wider drop-shadow-[0_3px_0_rgba(0,0,0,0.35)]">
             <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-brand-400 bg-clip-text text-transparent">
               Get ready to spin!
             </span>
@@ -78,12 +82,12 @@ export default function RegisterPage() {
         </div>
 
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-semibold">
+          <label htmlFor="name" className="mb-1 block text-sm font-semibold">
             Full name
           </label>
           <input
             id="name"
-            className="field-input"
+            className="field-input !py-[clamp(0.5rem,1.6svh,0.875rem)]"
             placeholder="e.g. Rahul Sharma"
             autoComplete="name"
             value={name}
@@ -94,17 +98,12 @@ export default function RegisterPage() {
             aria-invalid={touched.name && !!nameError}
           />
           {touched.name && nameError && (
-            <p className="mt-1.5 text-sm font-medium text-red-300">
-              {nameError}
-            </p>
+            <p className="mt-1 text-xs font-medium text-red-300">{nameError}</p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="mobile"
-            className="mb-1.5 block text-sm font-semibold"
-          >
+          <label htmlFor="mobile" className="mb-1 block text-sm font-semibold">
             Mobile number
           </label>
           <div className="flex overflow-hidden rounded-xl border border-white/30 bg-white/95 focus-within:border-amber-400 focus-within:ring-4 focus-within:ring-amber-400/40">
@@ -113,7 +112,7 @@ export default function RegisterPage() {
             </span>
             <input
               id="mobile"
-              className="w-full bg-transparent px-4 py-3.5 text-base text-slate-900 placeholder-slate-400 outline-none"
+              className="w-full bg-transparent px-4 py-[clamp(0.5rem,1.6svh,0.875rem)] text-base text-slate-900 placeholder-slate-400 outline-none"
               placeholder="10-digit mobile number"
               inputMode="numeric"
               autoComplete="tel-national"
@@ -125,13 +124,13 @@ export default function RegisterPage() {
             />
           </div>
           {touched.mobile && mobileError && (
-            <p className="mt-1.5 text-sm font-medium text-red-300">
+            <p className="mt-1 text-xs font-medium text-red-300">
               {mobileError}
             </p>
           )}
         </div>
 
-        <div className="space-y-3 text-sm">
+        <div className="space-y-[clamp(0.4rem,1.4svh,0.75rem)] text-[clamp(0.75rem,1.8svh,0.875rem)] leading-snug">
           <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
@@ -168,7 +167,7 @@ export default function RegisterPage() {
         {serverError && (
           <div
             role="alert"
-            className="rounded-xl bg-red-500/20 px-4 py-3 text-sm font-medium text-red-100"
+            className="rounded-xl bg-red-500/20 px-3 py-2 text-xs font-medium text-red-100"
           >
             {serverError}
           </div>
@@ -176,7 +175,7 @@ export default function RegisterPage() {
 
         <button
           type="submit"
-          className="btn-primary"
+          className="btn-primary !py-[clamp(0.6rem,1.8svh,1rem)]"
           disabled={submitting || !consentGiven}
         >
           {submitting ? (

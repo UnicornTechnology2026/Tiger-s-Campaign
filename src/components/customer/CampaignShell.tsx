@@ -38,7 +38,7 @@ export function CampaignShell({
             />
           </header>
           <main
-            className={`campaign-stagger flex flex-col ${fill ? "flex-1" : ""} ${compact ? "min-h-0 flex-1 justify-center" : ""}`}
+            className={`campaign-stagger flex flex-col ${fill ? "flex-1" : ""} ${compact ? "min-h-0 flex-1 overflow-y-auto [justify-content:safe_center] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
           >
             {children}
           </main>
