@@ -19,35 +19,36 @@ export default function ResultPage() {
   const noPrize = status.reward === "better_luck";
 
   return (
-    <CampaignShell>
+    <CampaignShell compact>
       <div className="text-center">
-        <p className="animate-pop text-6xl" aria-hidden="true">
-          {noPrize ? "😭" : "🎉"}
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-extrabold">
+        <h1 className="font-display text-[clamp(1.35rem,4.2svh,1.875rem)] font-extrabold leading-tight">
           {noPrize
             ? `Thanks for playing, ${status.full_name?.split(" ")[0]}!`
             : `Congratulations, ${status.full_name?.split(" ")[0]}!`}
         </h1>
-        <p className="text-white/80">
+        <p className="text-[clamp(0.85rem,2.2svh,1rem)] text-white/80 mb-2">
           {noPrize ? "This time the wheel says" : "You've won"}
         </p>
       </div>
 
-      <div className="glass-card mt-5 animate-pop text-center">
-        <p className="bg-gradient-to-r from-red-300 via-red-400 to-amber-500 bg-clip-text font-display text-4xl font-extrabold leading-tight text-transparent drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
+      <div className="glass-card mt-[clamp(0.5rem,2svh,1.25rem)] animate-pop p-[clamp(0.75rem,2.2svh,1rem)] text-center">
+        <p className="bg-gradient-to-r from-red-300 via-red-400 to-amber-500 bg-clip-text font-display text-[clamp(1.75rem,5.5svh,2.25rem)] font-extrabold leading-tight text-transparent drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
           {rewardLabel(status.reward)}
         </p>
 
-        <dl className="mt-6 space-y-3 text-left text-sm">
+        <dl className="mt-[clamp(0.5rem,2svh,1.5rem)] space-y-2 text-left text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-white/60 text-lg">Winner</dt>
-            <dd className="font-semibold text-lg">{status.full_name}</dd>
+            <dt className="text-[clamp(0.95rem,2.4svh,1.125rem)] text-white/60">
+              Winner
+            </dt>
+            <dd className="text-[clamp(0.95rem,2.4svh,1.125rem)] font-semibold">
+              {status.full_name}
+            </dd>
           </div>
         </dl>
 
         {when && (
-          <div className="mt-5">
+          <div className="mt-[clamp(0.5rem,2svh,1.25rem)]">
             {/* WON ON divider */}
             <div className="flex items-center gap-3">
               <div className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/80" />
@@ -57,11 +58,11 @@ export default function ResultPage() {
               <div className="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/80" />
             </div>
 
-            <p className="mt-3 font-display text-3xl font-semibold leading-tight text-white">
+            <p className="mt-2 font-display text-[clamp(1.35rem,3.8svh,1.875rem)] font-semibold leading-tight text-white">
               {when.dateText}
             </p>
 
-            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2 font-display text-lg font-semibold text-ink-900">
+            <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-300 px-4 py-1.5 font-display text-[clamp(0.95rem,2.4svh,1.125rem)] font-semibold text-ink-900">
               <svg
                 viewBox="0 0 24 24"
                 className="h-5 w-5"
@@ -81,7 +82,7 @@ export default function ResultPage() {
         )}
       </div>
 
-      <p className="mt-4 text-center text-xs text-white/60">
+      <p className="mt-[clamp(0.5rem,2svh,1rem)] text-center text-xs text-white/60">
         Today's spin has been used. Come back tomorrow for another spin!
       </p>
     </CampaignShell>
