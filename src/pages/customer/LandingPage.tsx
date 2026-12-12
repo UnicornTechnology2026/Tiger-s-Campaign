@@ -31,8 +31,7 @@ export default function LandingPage() {
           </span>
         </h1>
         <p className="mx-auto mt-3 max-w-xs text-base text-white/80">
-          Every customer gets one spin every day. Win a Cap, Keychain, Coaster
-          or Snacks it's waiting for you.
+          Every customer gets one spin every day.
         </p>
       </div>
 
