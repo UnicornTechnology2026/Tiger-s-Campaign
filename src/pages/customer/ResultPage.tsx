@@ -13,21 +13,17 @@ export default function ResultPage() {
   useEffect(() => {
     if (fired.current) return;
     fired.current = true;
-    if (status.reward !== "better_luck") celebrate(2500);
+    celebrate(2500);
   }, []);
-
-  const noPrize = status.reward === "better_luck";
 
   return (
     <CampaignShell compact>
       <div className="text-center">
         <h1 className="font-display text-[clamp(1.35rem,4.2svh,1.875rem)] font-extrabold leading-tight">
-          {noPrize
-            ? `Thanks for playing, ${status.full_name?.split(" ")[0]}!`
-            : `Congratulations, ${status.full_name?.split(" ")[0]}!`}
+          Congratulations, {status.full_name?.split(" ")[0]}!
         </h1>
         <p className="text-[clamp(0.85rem,2.2svh,1rem)] text-white/80 mb-2">
-          {noPrize ? "This time the wheel says" : "You've won"}
+          You've won
         </p>
       </div>
 

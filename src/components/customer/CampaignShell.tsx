@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { config } from "../../lib/config";
 // import logo from "../../assest/logo.png";
 import logoText from "../../assest/logo-text.webp";
+import logo from "../../assest/logo.png";
 
 /** Mobile-first backdrop (public/bg_print.webp) shared by all customer pages. */
 export function CampaignShell({
@@ -34,9 +35,17 @@ export function CampaignShell({
               alt={config.campaignName}
               width={562}
               height={720}
-              className={`tc-logo-float w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] ${compact ? "h-[clamp(4rem,14svh,8rem)]" : "h-[clamp(6.5rem,20svh,12rem)]"}`}
+              className={`tc-logo-float w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] ${compact ? "h-[clamp(4rem,14svh,8rem)]" : "h-[clamp(6.5rem,16svh,12rem)]"}`}
             />
           </header>
+          <img
+            src={logo}
+            alt={config.campaignName}
+            width={562}
+            height={720}
+            className={`tc-logo-float w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] ${compact ? "h-[clamp(4rem,18svh,8rem)]" : "h-[clamp(6.5rem,20svh,12rem)]"}`}
+          />
+
           <main
             className={`campaign-stagger flex flex-col ${fill ? "flex-1" : ""} ${compact ? "min-h-0 flex-1 overflow-y-auto [justify-content:safe_center] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
           >

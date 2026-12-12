@@ -46,7 +46,7 @@ export default function SpinPage() {
 
   const onFinished = useCallback(async () => {
     try {
-      if (target !== "better_luck") celebrate();
+      celebrate();
     } catch (e) {
       console.error("confetti failed", e); // never block the redirect
     }

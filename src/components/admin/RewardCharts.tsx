@@ -14,15 +14,9 @@ import {
 import { rewardColor, rewardLabel } from "../../lib/wheel";
 import type { DistributionItem } from "../../types";
 
-// Short names for the x-axis only (full names are still used in tooltip / pie)
-const SHORT_LABEL: Record<string, string> = {
-  snacks: "Snacks ₹10",
-  better_luck: "Better Luck",
-};
-
 export function RewardCharts({ data }: { data: DistributionItem[] }) {
   const chartData = data.map((d) => ({
-    name: SHORT_LABEL[d.reward] ?? rewardLabel(d.reward), // x-axis label
+    name: rewardLabel(d.reward), // x-axis label
     fullName: rewardLabel(d.reward), // tooltip + pie legend
     reward: d.reward,
     count: d.count,

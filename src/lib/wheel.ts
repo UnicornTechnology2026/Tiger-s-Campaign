@@ -1,27 +1,16 @@
 /**
  * Wheel geometry. Segment i spans [i*60°, (i+1)*60°] measured clockwise from
- * the top (12 o'clock), where the pointer sits. "better_luck" appears twice.
+ * the top (12 o'clock), where the pointer sits. Each ML reward appears twice.
  */
-export type RewardKey =
-  | "cap"
-  | "keychain"
-  | "coaster"
-  | "snacks"
-  | "better_luck";
+export type RewardKey = "ml_30" | "ml_20" | "ml_10";
 
 export const REWARD_INFO: Record<
   RewardKey,
   { label: string; emoji: string; lines: [string] | [string, string] }
 > = {
-  cap: { label: "Cap", emoji: "🧢", lines: ["CAP"] },
-  keychain: { label: "Keychain", emoji: "🔑", lines: ["KEYCHAIN"] },
-  coaster: { label: "Coaster", emoji: "🥃", lines: ["COASTER"] },
-  snacks: { label: "Snacks worth ₹10", emoji: "🍿", lines: ["SNACKS", "₹10"] },
-  better_luck: {
-    label: "Better Luck Next Time",
-    emoji: "🍀",
-    lines: ["BETTER LUCK", "NEXT TIME"],
-  },
+  ml_30: { label: "30 ML", emoji: "🥃", lines: ["30 ML"] },
+  ml_20: { label: "20 ML", emoji: "🥃", lines: ["20 ML"] },
+  ml_10: { label: "10 ML", emoji: "🥃", lines: ["10 ML"] },
 };
 
 export const REWARD_KEYS = Object.keys(REWARD_INFO) as RewardKey[];
@@ -40,17 +29,17 @@ export function rewardEmoji(reward: string | null | undefined): string {
 
 export type SegmentTone = "red" | "black";
 
-/** Clockwise from the pointer: Cap, Keychain, Coaster, Snacks, Better Luck, Better Luck. */
+/** Clockwise from the pointer: 30, 20, 10, 30, 20, 10 (two of each ML). */
 export const WHEEL_SEGMENTS: ReadonlyArray<{
   reward: RewardKey;
   tone: SegmentTone;
 }> = [
-  { reward: "cap", tone: "red" },
-  { reward: "better_luck", tone: "black" },
-  { reward: "coaster", tone: "red" },
-  { reward: "snacks", tone: "black" },
-  { reward: "better_luck", tone: "red" },
-  { reward: "keychain", tone: "black" },
+  { reward: "ml_30", tone: "red" },
+  { reward: "ml_20", tone: "black" },
+  { reward: "ml_10", tone: "red" },
+  { reward: "ml_30", tone: "black" },
+  { reward: "ml_20", tone: "red" },
+  { reward: "ml_10", tone: "black" },
 ];
 
 export const SEGMENT_ANGLE = 360 / WHEEL_SEGMENTS.length; // 60
@@ -58,11 +47,9 @@ export const SPIN_DURATION_MS = 6000;
 
 /** Colours used by the admin charts (one per reward). */
 const CHART_COLORS: Record<RewardKey, string> = {
-  cap: "#E11D2E",
-  keychain: "#FFC400",
-  coaster: "#00C896",
-  snacks: "#2F6BFF",
-  better_luck: "#64748B",
+  ml_30: "#E11D2E",
+  ml_20: "#FFC400",
+  ml_10: "#2F6BFF",
 };
 
 export function rewardColor(reward: string): string {
@@ -90,7 +77,7 @@ export function segmentPath(
 /**
  * Final rotation (degrees, clockwise, cumulative) that brings the middle of a
  * segment for `reward` under the pointer. If the reward appears on more than
- * one segment (better_luck), one of them is picked at random.
+ * one segment (each ML reward), one of them is picked at random.
  * The reward itself comes from the server; this only animates to it.
  */
 export function computeTargetRotation(

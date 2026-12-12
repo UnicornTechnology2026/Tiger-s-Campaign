@@ -33,7 +33,6 @@ export function AdminLayout() {
           alt="Tiger's Barrel"
           className="h-14 w-auto max-w-full object-contain"
         />
-        <p className="mt-1 text-xs text-white/60">Admin panel</p>
       </div>
       <nav className="flex-1 space-y-1 px-3">
         {NAV.map(({ to, label, icon: Icon, end }) => (
