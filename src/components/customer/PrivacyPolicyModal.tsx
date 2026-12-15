@@ -96,7 +96,7 @@ export function PrivacyPolicyModal({ open, onClose }: Props) {
             <h3 className="font-bold">6. Your choices</h3>
             <p>
               You can ask us to access, correct or delete your data at any time
-              by contacting us at [your-email@example.com].
+              by contacting us at tiger@premier-group.in.
             </p>
           </section>
           <section>
