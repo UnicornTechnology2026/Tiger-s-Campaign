@@ -3,6 +3,7 @@ import {
   OTP_LENGTH,
   getCustomer,
   hashCode,
+  isVerifiedToday,
   safeEqual,
   sb,
 } from "./_lib.js";
@@ -20,7 +21,8 @@ export default async function handler(req: any, res: any) {
     if (!customer) return res.status(401).json({ error: "NOT_AUTHENTICATED" });
     const mobile = customer.mobile;
 
-    if (customer.otp_verified)
+    // Already verified TODAY: nothing more to do.
+    if (isVerifiedToday(customer))
       return res
         .status(200)
         .json({ verified: true, attempts_left: MAX_ATTEMPTS });
@@ -34,9 +36,6 @@ export default async function handler(req: any, res: any) {
     if (row.attempts >= MAX_ATTEMPTS)
       return res.status(429).json({ error: "OTP_ATTEMPTS_EXCEEDED" });
 
-    // Claim an attempt BEFORE checking the code. The attempts=eq.<n> filter
-    // means parallel requests cannot all get the same attempt number, so
-    // firing many guesses at once does not beat the limit.
     const claim = await sb(
       `otp_codes?mobile=eq.${mobile}&attempts=eq.${row.attempts}`,
       {
@@ -55,7 +54,6 @@ export default async function handler(req: any, res: any) {
         attempts_left: MAX_ATTEMPTS - (row.attempts + 1),
       });
 
-    // Correct code: mark the customer verified (spin_wheel() checks this flag).
     const mark = await sb(`customers?id=eq.${customer.id}`, {
       method: "PATCH",
       prefer: "return=minimal",

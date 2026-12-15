@@ -14,7 +14,18 @@ export type Customer = {
   id: string;
   mobile: string;
   otp_verified: boolean;
+  otp_verified_at: string | null;
 };
+
+export const todayIST = () =>
+  new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+export const isVerifiedToday = (c: Customer) =>
+  c.otp_verified &&
+  !!c.otp_verified_at &&
+  new Date(Date.parse(c.otp_verified_at) + 5.5 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10) === todayIST();
 
 export const hashCode = (mobile: string, code: string) => {
   const secret = process.env.OTP_SECRET;
@@ -80,7 +91,7 @@ export async function getCustomer(req: any): Promise<Customer | null> {
   if (!user?.id) return null;
 
   const res = await sb(
-    `customers?auth_user_id=eq.${encodeURIComponent(user.id)}&select=id,mobile,otp_verified&limit=1`,
+    `customers?auth_user_id=eq.${encodeURIComponent(user.id)}&select=id,mobile,otp_verified,otp_verified_at&limit=1`,
   );
   if (!res.ok) throw new Error(await res.text());
   const rows = await res.json();

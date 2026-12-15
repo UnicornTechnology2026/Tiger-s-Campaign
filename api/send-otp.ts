@@ -9,6 +9,7 @@ import {
   hashCode,
   sb,
   sendOtpSms,
+  todayIST,
 } from "./_lib.js";
 
 export default async function handler(req: any, res: any) {
@@ -20,10 +21,12 @@ export default async function handler(req: any, res: any) {
     if (!customer) return res.status(401).json({ error: "NOT_AUTHENTICATED" });
     const mobile = customer.mobile;
 
-    // Campaign switch + "already spun" checks, so no SMS is wasted.
+    // Campaign switch + "already played TODAY" check, so no SMS is wasted.
     const [cfgRes, spinRes] = await Promise.all([
       sb(`app_config?key=eq.campaign_active&select=value`),
-      sb(`campaign_spins?customer_id=eq.${customer.id}&select=id&limit=1`),
+      sb(
+        `campaign_spins?customer_id=eq.${customer.id}&spin_date=eq.${todayIST()}&select=id&limit=1`,
+      ),
     ]);
     const cfg = await cfgRes.json();
     if (cfg[0]?.value !== "true")
@@ -32,7 +35,7 @@ export default async function handler(req: any, res: any) {
     if (Array.isArray(spins) && spins.length > 0)
       return res.status(409).json({ error: "ALREADY_PARTICIPATED" });
 
-    // Per-number throttling (applies across sessions, so a number can't be spammed).
+    // Per-number throttling (applies across sessions).
     const prevRes = await sb(`otp_codes?mobile=eq.${mobile}&select=*`);
     if (!prevRes.ok) throw new Error(await prevRes.text());
     const prev = (await prevRes.json())[0];
@@ -76,7 +79,6 @@ export default async function handler(req: any, res: any) {
     try {
       await sendOtpSms(mobile, code);
     } catch (e) {
-      // SMS failed: drop the code so the customer can retry straight away.
       await sb(`otp_codes?mobile=eq.${mobile}`, { method: "DELETE" }).catch(
         () => {},
       );
