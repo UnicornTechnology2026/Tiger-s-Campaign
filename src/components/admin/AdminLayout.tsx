@@ -9,7 +9,7 @@ const NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   {
     to: "/admin/records",
-    label: "Customers & Winners",
+    label: "Winners",
     icon: Table2,
     end: false,
   },
