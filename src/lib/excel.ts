@@ -5,9 +5,9 @@ const COLUMNS = [
   { header: "Sr.No", key: "sr", width: 9 },
   { header: "Customer Name", key: "name", width: 28 },
   { header: "Mobile Number", key: "mobile", width: 18 },
-  { header: "Registered At", key: "registered", width: 24 },
   { header: "OTP Verified", key: "otp", width: 16 },
   { header: "Reward", key: "reward", width: 26 },
+  { header: "Repeat", key: "repeat", width: 12 },
 ] as const;
 
 /** Stops Excel from treating text as a formula (=, +, -, @). */
@@ -25,7 +25,11 @@ const allBorders = (argb: string) => ({
 });
 const BORDER = "FF9CA3AF"; // gray border on every cell
 
-export async function downloadRecordsXlsx(filename: string, rows: RecordRow[]) {
+export async function downloadRecordsXlsx(
+  filename: string,
+  rows: RecordRow[],
+  repeats: Map<string, number>,
+) {
   // Loaded only when the admin clicks Export, so it doesn't bloat the main bundle.
   const ExcelJS = (await import("exceljs")).default;
 
@@ -137,14 +141,14 @@ export async function downloadRecordsXlsx(filename: string, rows: RecordRow[]) {
       idx + 1,
       safe(r.full_name),
       safe(r.mobile),
-      new Date(r.registered_at),
       r.otp_verified ? "Yes" : "No",
       rewardLabel(r.reward),
+      (repeats.get(r.mobile) ?? 0) > 1 ? "Yes" : "",
     ]);
     row.height = 22;
 
     row.eachCell({ includeEmpty: true }, (c, col) => {
-      const left = col === 2 || col === 6;
+      const left = col === 2 || col === 5;
       c.font = { name: "Calibri", size: 11, color: { argb: "FF111827" } };
       c.alignment = {
         vertical: "middle",
@@ -161,13 +165,11 @@ export async function downloadRecordsXlsx(filename: string, rows: RecordRow[]) {
       }
     });
 
-    // Real Excel date so users can sort & filter by date
-    row.getCell(4).numFmt = "dd mmm yyyy, hh:mm AM/PM";
     // Mobile as text, keeps leading zeros / +91
     row.getCell(3).numFmt = "@";
 
     // Colour-code OTP status
-    const otp = row.getCell(5);
+    const otp = row.getCell(4);
     const ok = r.otp_verified;
     otp.font = {
       name: "Calibri",

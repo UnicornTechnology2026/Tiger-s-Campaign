@@ -89,9 +89,16 @@ export default function RecordsPage() {
     setExporting(true);
     setError(null);
     try {
-      const all = await fetchAllRecords(effective);
+      const [all, repeatStats] = await Promise.all([
+        fetchAllRecords(effective),
+        fetchRepeatStats(),
+      ]);
       const stamp = new Date().toISOString().slice(0, 10);
-      await downloadRecordsXlsx(`campaign-records-${stamp}.xlsx`, all);
+      await downloadRecordsXlsx(
+        `campaign-records-${stamp}.xlsx`,
+        all,
+        repeatCountMap(repeatStats),
+      );
     } catch (e) {
       setError(toMessage(e));
     } finally {
