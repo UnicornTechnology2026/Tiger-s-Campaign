@@ -56,36 +56,39 @@ export default function SpinPage() {
   }, [navigate, applySpin, target]);
 
   return (
-    <CampaignShell>
-      <div className="text-center -mt-2">
-        <p className="text-2xl mb-2">
-          Hi {status.full_name?.split(" ")[0] ?? "there"} 👋
-        </p>
-        <h1 className="font-display text-3xl font-extrabold">
-          {target === null ? "Spin Your Luck!" : "Good luck… 🤞"}
-        </h1>
-      </div>
-
-      <div className="mt-8 mb-6">
-        <Wheel
-          target={target}
-          busy={busy}
-          onSpinClick={() => void onSpinClick()}
-          onFinished={() => void onFinished()}
-        />
-      </div>
-
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl bg-red-500/20 px-4 py-3 text-center text-sm font-medium text-red-100"
-        >
-          {error}
+    <CampaignShell compact>
+      <div className="flex min-h-0 flex-col items-center">
+        <div className="shrink-0 text-center">
+          <p className="mb-[clamp(0.15rem,1svh,0.5rem)] text-[clamp(1rem,3svh,1.5rem)] [@media(max-height:480px)]:hidden">
+            Hi {status.full_name?.split(" ")[0] ?? "there"} 👋
+          </p>
+          <h1 className="font-display text-[clamp(1.35rem,4.2svh,1.875rem)] font-extrabold leading-tight">
+            {target === null ? "Spin Your Luck!" : "Good luck… 🤞"}
+          </h1>
         </div>
-      )}
-      <p className="mt-2 text-center text-sm text-white/60">
-        One spin per day — make it count!
-      </p>
+
+        {/* The wheel sizes itself to the smaller of: screen width, 26rem, 40% of screen height */}
+        <div className="my-[clamp(0.5rem,2.2svh,1.5rem)] w-full shrink-0">
+          <Wheel
+            target={target}
+            busy={busy}
+            onSpinClick={() => void onSpinClick()}
+            onFinished={() => void onFinished()}
+          />
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="w-full shrink-0 rounded-xl bg-red-500/20 px-4 py-2 text-center text-sm font-medium text-red-100"
+          >
+            {error}
+          </div>
+        )}
+        <p className="mt-1 shrink-0 text-center text-[clamp(0.75rem,1.9svh,0.875rem)] text-white/60 [@media(max-height:480px)]:hidden">
+          One spin per day — make it count!
+        </p>
+      </div>
     </CampaignShell>
   );
 }
