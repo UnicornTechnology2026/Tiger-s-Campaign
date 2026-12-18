@@ -4,6 +4,7 @@ import type {
   RecordFilters,
   RecordRow,
   RedemptionStatus,
+  RepeatStats,
 } from "../types";
 
 export async function adminSignIn(email: string, password: string) {
@@ -16,6 +17,13 @@ export async function adminSignIn(email: string, password: string) {
   }
 }
 
+const NO_REPEATS: RepeatStats = {
+  repeat_customers: 0,
+  extra_spins: 0,
+  otp_verifications: 0,
+  customers: [],
+};
+
 export async function adminSignOut() {
   await sb.auth.signOut();
 }
@@ -25,10 +33,30 @@ export async function checkIsAdmin(): Promise<boolean> {
   return !error && data === true;
 }
 
+export async function fetchRepeatStats(): Promise<RepeatStats> {
+  const { data, error } = await sb.rpc("admin_repeat_stats");
+  if (error) {
+    console.warn(
+      "admin_repeat_stats failed – run the repeat-customers SQL",
+      error,
+    );
+    return NO_REPEATS;
+  }
+  return data as RepeatStats;
+}
+
+/** mobile -> total spins, only for customers with 2 or more spins. */
+export function repeatCountMap(stats: RepeatStats | null): Map<string, number> {
+  return new Map((stats?.customers ?? []).map((c) => [c.mobile, c.spin_count]));
+}
+
 export async function fetchDashboard(): Promise<DashboardStats> {
-  const { data, error } = await sb.rpc("admin_dashboard_stats");
-  if (error) throw error;
-  return data as DashboardStats;
+  const [dash, repeat] = await Promise.all([
+    sb.rpc("admin_dashboard_stats"),
+    fetchRepeatStats(),
+  ]);
+  if (dash.error) throw dash.error;
+  return { ...(dash.data as Omit<DashboardStats, "repeat">), repeat };
 }
 
 function toParams(f: RecordFilters, limit: number, offset: number) {

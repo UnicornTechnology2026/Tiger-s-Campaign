@@ -47,6 +47,7 @@ export interface DashboardStats {
   pending: number;
   distribution: DistributionItem[];
   recent_winners: RecentWinner[];
+  repeat: RepeatStats;
 }
 
 export interface RecordRow {
@@ -70,4 +71,16 @@ export interface RecordFilters {
   dateTo: string; // yyyy-mm-dd
   reward: "" | RewardKey;
   redemption: "" | RedemptionStatus;
+}
+
+export interface RepeatCustomer {
+  mobile: string;
+  spin_count: number;
+}
+
+export interface RepeatStats {
+  repeat_customers: number;
+  extra_spins: number;
+  otp_verifications: number;
+  customers: RepeatCustomer[];
 }

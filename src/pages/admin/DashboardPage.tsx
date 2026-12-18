@@ -1,10 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Clock, RefreshCw, ShieldCheck, Trophy, Users } from "lucide-react";
+import {
+  Clock,
+  RefreshCw,
+  ShieldCheck,
+  Trophy,
+  Users,
+  Repeat,
+} from "lucide-react";
 import { StatCard } from "../../components/admin/StatCard";
 import { RewardCharts } from "../../components/admin/RewardCharts";
 import { Spinner } from "../../components/common/Spinner";
-import { fetchDashboard } from "../../services/adminService";
+import { fetchDashboard, repeatCountMap } from "../../services/adminService";
 import { toMessage } from "../../lib/errors";
 import type { DashboardStats } from "../../types";
 import { rewardLabel } from "../../lib/wheel";
@@ -29,6 +36,8 @@ export default function DashboardPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const repeats = repeatCountMap(stats?.repeat ?? null);
 
   return (
     <div className="space-y-6">
@@ -65,7 +74,7 @@ export default function DashboardPage() {
 
       {stats && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               label="Total registrations"
               value={stats.total_registrations}
@@ -74,8 +83,11 @@ export default function DashboardPage() {
             />
             <StatCard
               label="OTP verified"
-              value={stats.verified_customers}
-              hint={`${stats.total_registrations - stats.verified_customers} not verified`}
+              value={Math.max(
+                stats.repeat.otp_verifications,
+                stats.verified_customers,
+              )}
+              hint={`${stats.verified_customers} unique customer${stats.verified_customers === 1 ? "" : "s"}`}
               icon={ShieldCheck}
               accent="bg-violet-100 text-violet-600"
             />
@@ -84,6 +96,14 @@ export default function DashboardPage() {
               value={stats.total_spins}
               icon={Trophy}
               accent="bg-amber-100 text-amber-600"
+            />
+
+            <StatCard
+              label="Repeat customers"
+              value={stats.repeat.repeat_customers}
+              hint={`${stats.repeat.extra_spins} extra spin${stats.repeat.extra_spins === 1 ? "" : "s"}`}
+              icon={Repeat}
+              accent="bg-rose-100 text-rose-600"
             />
           </div>
 
@@ -108,7 +128,7 @@ export default function DashboardPage() {
                     <th className="px-5 py-2.5">Customer</th>
                     <th className="px-5 py-2.5">Mobile</th>
                     <th className="px-5 py-2.5">Reward</th>
-                    <th className="px-5 py-2.5">Won at</th>
+                    <th className="px-5 py-2.5">Repeat</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -130,8 +150,12 @@ export default function DashboardPage() {
                       <td className="px-5 py-3 font-semibold">
                         {rewardLabel(w.reward)}
                       </td>
-                      <td className="px-5 py-3 text-slate-500">
-                        {new Date(w.spin_at).toLocaleString("en-IN")}
+                      <td className="px-5 py-3">
+                        {(repeats.get(w.mobile) ?? 0) > 1 && (
+                          <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                            Yes
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}

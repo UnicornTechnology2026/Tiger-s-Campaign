@@ -7,6 +7,8 @@ import {
   deleteCustomers,
   fetchAllRecords,
   fetchRecords,
+  fetchRepeatStats,
+  repeatCountMap,
 } from "../../services/adminService";
 import { toMessage } from "../../lib/errors";
 import { rewardLabel, REWARD_KEYS } from "../../lib/wheel";
@@ -72,6 +74,11 @@ export default function RecordsPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const [repeats, setRepeats] = useState<Map<string, number>>(new Map());
+  useEffect(() => {
+    void fetchRepeatStats().then((r) => setRepeats(repeatCountMap(r)));
+  }, [rows]);
 
   const update = (patch: Partial<RecordFilters>) => {
     setFilters((f) => ({ ...f, ...patch }));
@@ -264,9 +271,9 @@ export default function RecordsPage() {
                 <th className="w-16 px-4 py-3">Sr.No</th>
                 <th className="px-4 py-3">Customer</th>
                 <th className="px-4 py-3">Mobile</th>
-                <th className="px-4 py-3">Registered</th>
                 <th className="px-4 py-3">OTP</th>
                 <th className="px-4 py-3">Reward</th>
+                <th className="px-4 py-3">Repeat</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -303,9 +310,6 @@ export default function RecordsPage() {
                     </td>
                     <td className="px-4 py-3 font-medium">{r.full_name}</td>
                     <td className="px-4 py-3 tabular-nums">{r.mobile}</td>
-                    <td className="px-4 py-3 text-slate-500">
-                      {new Date(r.registered_at).toLocaleString("en-IN")}
-                    </td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -323,6 +327,13 @@ export default function RecordsPage() {
                       ) : (
                         <span className="font-normal text-slate-400">
                           Not spin
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      {(repeats.get(r.mobile) ?? 0) > 1 && (
+                        <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                          Yes
                         </span>
                       )}
                     </td>

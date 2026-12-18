@@ -65,6 +65,13 @@ export default async function handler(req: any, res: any) {
     });
     if (!mark.ok) throw new Error(await mark.text());
 
+    // Log every successful verification (the customer row only keeps the latest).
+    await sb("otp_verifications", {
+      method: "POST",
+      prefer: "return=minimal",
+      body: JSON.stringify({ customer_id: customer.id }),
+    }).catch((e: unknown) => console.error("otp log failed:", e));
+
     await sb(`otp_codes?mobile=eq.${mobile}`, { method: "DELETE" });
     return res
       .status(200)
