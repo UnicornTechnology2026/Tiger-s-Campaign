@@ -53,7 +53,7 @@ export async function downloadRecordsXlsx(
   // ---- Title banner (row 1) ----
   ws.mergeCells(1, 1, 1, lastCol);
   const title = ws.getCell(1, 1);
-  title.value = "Tiger's Campaign – Customer Records";
+  title.value = "Tiger's Barrel Campaign – Customer Records";
   title.font = {
     name: "Calibri",
     size: 16,
@@ -143,7 +143,7 @@ export async function downloadRecordsXlsx(
       safe(r.mobile),
       r.otp_verified ? "Yes" : "No",
       rewardLabel(r.reward),
-      (repeats.get(r.mobile) ?? 0) > 1 ? "Yes" : "",
+      (repeats.get(r.mobile) ?? 0) > 1 ? "Yes" : "No",
     ]);
     row.height = 22;
 
@@ -181,6 +181,20 @@ export async function downloadRecordsXlsx(
       type: "pattern",
       pattern: "solid",
       fgColor: { argb: ok ? "FFDCFCE7" : "FFFEE2E2" },
+    };
+    // Colour-code Repeat status
+    const rep = row.getCell(6);
+    const isRepeat = (repeats.get(r.mobile) ?? 0) > 1;
+    rep.font = {
+      name: "Calibri",
+      size: 11,
+      bold: true,
+      color: { argb: isRepeat ? "FFBE123C" : "FF475569" },
+    };
+    rep.fill = {
+      type: "pattern",
+      pattern: "solid",
+      fgColor: { argb: isRepeat ? "FFFFE4E6" : "FFF1F5F9" },
     };
   });
 

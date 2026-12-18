@@ -338,9 +338,13 @@ export default function RecordsPage() {
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      {(repeats.get(r.mobile) ?? 0) > 1 && (
+                      {(repeats.get(r.mobile) ?? 0) > 1 ? (
                         <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">
                           Yes
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
+                          No
                         </span>
                       )}
                     </td>
