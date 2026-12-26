@@ -4,6 +4,7 @@ import {
   Clock,
   RefreshCw,
   ShieldCheck,
+  ShieldX,
   Trophy,
   Users,
   Repeat,
@@ -74,10 +75,11 @@ export default function DashboardPage() {
 
       {stats && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard
               label="Total registrations"
               value={stats.total_registrations}
+              hint={`${stats.verified_customers} unique customer${stats.verified_customers === 1 ? "" : "s"}`}
               icon={Users}
               accent="bg-sky-100 text-sky-600"
             />
@@ -85,11 +87,19 @@ export default function DashboardPage() {
               label="OTP verified"
               value={Math.max(
                 stats.repeat.otp_verifications,
-                stats.verified_customers,
+                stats.verified_customers + stats.repeat.extra_spins,
               )}
-              hint={`${stats.verified_customers} unique customer${stats.verified_customers === 1 ? "" : "s"}`}
               icon={ShieldCheck}
               accent="bg-violet-100 text-violet-600"
+            />
+            <StatCard
+              label="OTP not verified"
+              value={Math.max(
+                stats.total_registrations - stats.verified_customers,
+                0,
+              )}
+              icon={ShieldX}
+              accent="bg-slate-100 text-slate-600"
             />
             <StatCard
               label="Total spins"
