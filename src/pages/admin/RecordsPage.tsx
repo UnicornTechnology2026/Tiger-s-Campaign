@@ -280,6 +280,7 @@ export default function RecordsPage() {
                 <th className="px-4 py-3">Mobile</th>
                 <th className="px-4 py-3">OTP</th>
                 <th className="px-4 py-3">Reward</th>
+                <th className="px-4 py-3">Time</th>
                 <th className="px-4 py-3">Repeat</th>
               </tr>
             </thead>
@@ -287,7 +288,7 @@ export default function RecordsPage() {
               {!loading && rows.length === 0 && (
                 <tr>
                   <td
-                    colSpan={7}
+                    colSpan={8}
                     className="px-4 py-14 text-center text-slate-400"
                   >
                     No records found
@@ -336,6 +337,16 @@ export default function RecordsPage() {
                           Not spin
                         </span>
                       )}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums">
+                      {r.spin_at
+                        ? new Date(r.spin_at).toLocaleTimeString("en-IN", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            hour12: true,
+                            timeZone: "Asia/Kolkata",
+                          })
+                        : "-"}
                     </td>
                     <td className="px-4 py-3">
                       {(repeats.get(r.mobile) ?? 0) > 1 ? (

@@ -7,6 +7,8 @@ const COLUMNS = [
   { header: "Mobile Number", key: "mobile", width: 18 },
   { header: "OTP Verified", key: "otp", width: 16 },
   { header: "Reward", key: "reward", width: 26 },
+  { header: "Date", key: "date", width: 16 },
+  { header: "Time", key: "time", width: 14 },
   { header: "Repeat", key: "repeat", width: 12 },
 ] as const;
 
@@ -15,6 +17,15 @@ const safe = (v: unknown) => {
   const s = v == null ? "" : String(v);
   return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
 };
+
+/** Play date or time in India time; "-" if the customer has not spun. */
+const spinPart = (iso: string | null, options: Intl.DateTimeFormatOptions) =>
+  iso
+    ? new Date(iso).toLocaleString("en-IN", {
+        ...options,
+        timeZone: "Asia/Kolkata",
+      })
+    : "-";
 
 const side = (argb: string) => ({ style: "thin" as const, color: { argb } });
 const allBorders = (argb: string) => ({
@@ -143,6 +154,8 @@ export async function downloadRecordsXlsx(
       safe(r.mobile),
       r.otp_verified ? "Yes" : "No",
       rewardLabel(r.reward),
+      spinPart(r.spin_at, { day: "2-digit", month: "short", year: "numeric" }),
+      spinPart(r.spin_at, { hour: "2-digit", minute: "2-digit", hour12: true }),
       (repeats.get(r.mobile) ?? 0) > 1 ? "Yes" : "No",
     ]);
     row.height = 22;
