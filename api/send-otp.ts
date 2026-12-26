@@ -23,14 +23,24 @@ export default async function handler(req: any, res: any) {
 
     // Campaign switch + "already played TODAY" check, so no SMS is wasted.
     const [cfgRes, spinRes] = await Promise.all([
-      sb(`app_config?key=eq.campaign_active&select=value`),
+      sb(
+        `app_config?key=in.(campaign_active,play_start_time)&select=key,value`,
+      ),
       sb(
         `campaign_spins?customer_id=eq.${customer.id}&spin_date=eq.${todayIST()}&select=id&limit=1`,
       ),
     ]);
     const cfg = await cfgRes.json();
-    if (cfg[0]?.value !== "true")
+    const setting = (key: string) =>
+      cfg.find((c: { key: string; value: string }) => c.key === key)?.value;
+    if (setting("campaign_active") !== "true")
       return res.status(403).json({ error: "CAMPAIGN_INACTIVE" });
+    // Current India time as "HH:MM"
+    const nowIST = new Date(Date.now() + 5.5 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(11, 16);
+    if (nowIST < (setting("play_start_time") ?? "17:00"))
+      return res.status(403).json({ error: "GAME_NOT_STARTED" });
     const spins = await spinRes.json();
     if (Array.isArray(spins) && spins.length > 0)
       return res.status(409).json({ error: "ALREADY_PARTICIPATED" });

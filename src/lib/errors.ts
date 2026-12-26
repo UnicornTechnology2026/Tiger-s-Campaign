@@ -31,6 +31,7 @@ const MESSAGES: Record<string, string> = {
   OTP_VERIFY_FAILED: "Verification failed. Please try again.",
   OTP_SERVICE_UNAVAILABLE:
     "OTP service is not available right now. Please try again shortly.",
+  GAME_NOT_STARTED: "The game opens at 5 PM. Please come back then!",
 };
 
 export function errorCode(err: unknown): string {

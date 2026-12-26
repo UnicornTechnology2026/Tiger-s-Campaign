@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { CampaignShell } from "../../components/customer/CampaignShell";
 import { Spinner } from "../../components/common/Spinner";
@@ -9,8 +9,12 @@ import {
   validateMobile,
   validateName,
 } from "../../lib/validation";
-import { toMessage } from "../../lib/errors";
+import { toMessage, errorCode } from "../../lib/errors";
 import { PrivacyPolicyModal } from "../../components/customer/PrivacyPolicyModal";
+
+const OPEN_HOUR = 17; // 5 PM India time
+const isBeforeOpening = () =>
+  new Date(Date.now() + 5.5 * 60 * 60 * 1000).getUTCHours() < OPEN_HOUR;
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -27,6 +31,12 @@ export default function RegisterPage() {
   const [confirmedAge, setConfirmedAge] = useState(false);
   const [showPolicy, setShowPolicy] = useState(false);
 
+  const [closed, setClosed] = useState(isBeforeOpening);
+  useEffect(() => {
+    const timer = setInterval(() => setClosed(isBeforeOpening()), 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   const nameError = validateName(name);
   const mobileError = validateMobile(mobile);
   const consentGiven = acceptedPrivacy && confirmedAge;
@@ -37,7 +47,8 @@ export default function RegisterPage() {
     e.preventDefault();
     setTouched({ name: true, mobile: true });
     setServerError(null);
-    if (nameError || mobileError || !consentGiven || inFlight.current) return;
+    if (nameError || mobileError || !consentGiven || closed || inFlight.current)
+      return;
 
     inFlight.current = true;
     setSubmitting(true);
@@ -54,7 +65,8 @@ export default function RegisterPage() {
       try {
         await sendOtp();
       } catch (err) {
-        /* unchanged */
+        // Before opening time: stay on this page and show the message.
+        if (errorCode(err) === "GAME_NOT_STARTED") throw err;
       }
       await refresh();
       navigate("/verify");
@@ -164,7 +176,16 @@ export default function RegisterPage() {
           </label>
         </div>
 
-        {serverError && (
+        {closed && (
+          <div
+            role="status"
+            className="rounded-xl bg-amber-300 px-3 py-2 text-center text-sm font-bold text-slate-900"
+          >
+            The game opens at 5 PM. Please come back then!
+          </div>
+        )}
+
+        {serverError && !closed && (
           <div
             role="alert"
             className="rounded-xl bg-red-500/20 px-3 py-2 text-xs font-medium text-red-100"
@@ -176,7 +197,7 @@ export default function RegisterPage() {
         <button
           type="submit"
           className="btn-primary !py-[clamp(0.6rem,1.8svh,1rem)]"
-          disabled={submitting || !consentGiven}
+          disabled={submitting || !consentGiven || closed}
         >
           {submitting ? (
             <>
