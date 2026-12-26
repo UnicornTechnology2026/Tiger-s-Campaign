@@ -19,8 +19,6 @@ export function RewardCharts({ data }: { data: DistributionItem[] }) {
     reward: d.reward,
     count: d.count,
   }));
-  const total = chartData.reduce((s, d) => s + d.count, 0);
-
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
